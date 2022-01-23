@@ -7,6 +7,7 @@ class Spree::UserSessionsController < Devise::SessionsController
 
   include Spree::Core::ControllerHelpers::Auth
   include Spree::Core::ControllerHelpers::Order
+  include Spree::Core::ControllerHelpers::Common
 
   ssl_required :new, :create, :destroy, :update
   ssl_allowed :login_bar
