@@ -38,7 +38,7 @@ class Spree::UserSessionsController < Devise::SessionsController
   end
 
   def destroy
-    env['warden'].logout(:spree_user)
+    request.env['warden'].logout(:spree_user)
     super
   end
 

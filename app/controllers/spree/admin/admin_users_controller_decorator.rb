@@ -4,7 +4,7 @@ Spree::Admin::UsersController.class_eval do
 
   update.after :sign_in_if_change_own_password
 
-  before_filter :load_roles, :only => [:edit, :new, :update, :create]
+  before_action :load_roles, :only => [:edit, :new, :update, :create]
 
   private
 
