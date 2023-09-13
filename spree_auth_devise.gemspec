@@ -21,5 +21,5 @@ Gem::Specification.new do |s|
   s.add_dependency 'devise', '~> 4.0'
   s.add_dependency 'devise-encryptable', '0.1.2'
   s.add_dependency 'devise-token_authenticatable'
-  s.add_dependency 'cancan', '~> 1.6.7'
+  s.add_dependency 'cancancan', '~> 3.5'
 end
