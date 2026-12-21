@@ -22,7 +22,7 @@ class Spree::UsersController < Spree::BaseController
   end
 
   def update
-    if @user.update_attributes(params[:user])
+    if @user.update(params[:user])
       if params[:user][:password].present?
         # this logic needed b/c devise wants to log us out after password changes
         user = Spree::User.reset_password_by_token(params[:user])

@@ -15,7 +15,7 @@ Spree::Admin::UsersController.class_eval do
     end
 
     def load_roles
-      @roles = Spree::Role.scoped
+      @roles = Spree::Role.all
     end
 end
 

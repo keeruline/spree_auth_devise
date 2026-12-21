@@ -38,7 +38,7 @@ module Spree
           roles = params[:user].delete("spree_role_ids")
         end
 
-        if @user.update_attributes(params[:user])
+        if @user.update(params[:user])
           if roles
             @user.spree_roles = roles.reject(&:blank?).collect{|r| Spree::Role.find(r)}
           end
@@ -96,7 +96,7 @@ module Spree
         # handling raise from Spree::Admin::ResourceController#destroy
         def user_destroy_with_orders_error
           invoke_callbacks(:destroy, :fails)
-          render :status => :forbidden, :text => t(:error_user_destroy_with_orders)
+          render :status => :forbidden, :plain => t(:error_user_destroy_with_orders)
         end
 
         # Allow different formats of json data to suit different ajax calls
