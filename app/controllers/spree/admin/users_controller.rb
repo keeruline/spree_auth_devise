@@ -1,9 +1,6 @@
 module Spree
   module Admin
     class UsersController < ResourceController
-
-      # http://spreecommerce.com/blog/2010/11/02/json-hijacking-vulnerability/
-      before_action :check_json_authenticity, :only => :index
       before_action :load_roles, :only => [:edit, :new, :update, :create, :generate_api_key, :clear_api_key]
       skip_before_action :load_resource, :only => :create
 
